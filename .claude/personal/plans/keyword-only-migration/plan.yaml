@@ -39,16 +39,14 @@ items:
   track: in-flight
   blockers:
     - >-
-      main moved to 38e92ca714 (35 merged PRs since 5c65530b6d); the merge probe of cf65425f18
-      against it on 2026-12-03 conflicts in semDT, coraplex, experiments, giskardpy, robokudo,
-      segmind and their tests. Needs a replay with the catch-up codemods, then a force-push the user
-      approves.
+      Replayed onto main 38e92ca714 locally (fields 74a9227395, methods 1c987e02dc; krrood test
+      fixed); static checks clean. Waiting for the user's approval to force-push to work and update
+      the PR description.
     - >-
-      CI at cf65425f18: krrood fails, 20 tests in test_mesh_three_graph_visualizer.py call semDT's
-      PrefixedName and ShapeCollection positionally (no sweep covered krrood_test). small_packages'
-      rule check stays red (user's call). 7 requested code owners have not reviewed.
+      After the push: read CI on 1c987e02dc (small_packages' rule check stays red, the user's call).
+      7 requested code owners have not reviewed yet.
   depends_on: []
-  status: blocked
+  status: in progress
   recommended_model: opus
   notes: 'Two local commits on main 81bf3ace24 (fields 1afa0bb6a5, methods ace404badc) in
     worktree ~/libs/cognitive_robot_abstract_machine-main; replay details in plan peppy-bumblebee.
