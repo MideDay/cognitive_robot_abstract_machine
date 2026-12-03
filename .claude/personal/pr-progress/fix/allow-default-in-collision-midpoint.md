@@ -3,10 +3,9 @@
 - Leave `has_position_limits` (`or` vs `and`) out; it needs the author's decision
 
 ### Done
-- Draft PR cram2 #1134 opened from work/fix/allow-default-in-collision-midpoint at 9123d1a641
-- 59/59 in test_collision_matrix.py pass at 9123d1a641; krrood check --since origin/main clean
+- cram2 #1134 open, marked ready, head 9123d1a641
+- CI all green at 9123d1a641 (CI matrix, examples/demos, docs, find-api-breaks); workflow set label api-break
 
 ### Next
-- User adds labels bug-fix + api-break (no label rights for MideDay on cram2)
-- Discuss the api-break with semDT code owners (@ichumuh, @tomsch420, @LucaKro) before review
-- Watch CI once the user marks it ready
+- User adds label bug-fix
+- Discuss the api-break with semDT code owners (@ichumuh, @tomsch420, @LucaKro); then review
