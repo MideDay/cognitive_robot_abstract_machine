@@ -39,12 +39,11 @@ items:
   track: in-flight
   blockers:
     - >-
-      Replayed onto main 38e92ca714 locally (fields 74a9227395, methods 1c987e02dc; krrood test
-      fixed); static checks clean. Waiting for the user's approval to force-push to work and update
-      the PR description.
+      CI on 1c987e02dc (pushed 2026-12-03, merge probe clean against main 38e92ca714) not read yet;
+      small_packages' rule check stays red (the user's call).
     - >-
-      After the push: read CI on 1c987e02dc (small_packages' rule check stays red, the user's call).
-      7 requested code owners have not reviewed yet.
+      Review: 3 approvals predate the force-push; 7 requested code owners have not reviewed (review
+      decision REVIEW_REQUIRED).
   depends_on: []
   status: in progress
   recommended_model: opus
