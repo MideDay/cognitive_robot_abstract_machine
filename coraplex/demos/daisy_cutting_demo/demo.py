@@ -523,7 +523,9 @@ class DaisyCuttingDemonstration(RobotDemonstration):
                         ),
                         arm=daisy.left_arm,
                     ),
-                    ParkArmsAction(arms=[daisy.left_arm]),
+                    JointPositionList(
+                        goal_state=self._safe_left_arm_state(world=world)
+                    ),
                     PickUpAction(
                         grasp_candidate=self._knife_handle_grasp(knife=mixing_tool),
                         arm=daisy.right_arm,
