@@ -9,6 +9,6 @@
 - Locally: `krrood check --since 38e92ca714` clean; import sweep = baseline (81); mypy unchanged apart from the renamed names; ORM interfaces identical.
 
 ## Next
-- Read CI on `d9c271e27c`; small_packages should now pass its rule check and run its tests.
+- CI on `d9c271e27c` (read 2026-12-03): 25 pass incl. small_packages; experiments fails only on a 120 s timeout of `test_entry_point_writes_objects_across_its_own_worker_processes` (43-80 s on earlier runs and main). Re-run the job only if the user asks.
 - Untouched open points: soft parts' setup returns None; `lower_limit + upper_limit / 2`; unused `get_collision_fk` and `ProcthorBox`.
 
