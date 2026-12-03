@@ -1,13 +1,13 @@
 # refactor/dataclass_pure_kwargs_semantic_digital_twin
 
 ## Plan
-- #1084 is ready for review at `1c987e02dc` on main `38e92ca714`; watch its CI and report each failing job with its log (no local test runs for this PR).
-- When main moves: replay with the catch-up codemods and the static checks (ast-parse every touched file), then ask before force-pushing.
+- #1084 at `bf31f1803c` on main `38e92ca714`: read its CI (no local test runs for this PR).
+- Commit 3, docstrings and type hints on touched lines: local only, not pushed.
 
 ## Done
-- Resolve 2026-12-03: krrood's CI failure (`test_mesh_three_graph_visualizer.py`, positional `PrefixedName`/`ShapeCollection`) fixed; replayed onto `38e92ca714`: fields `74a9227395`, methods `1c987e02dc` (old head tag `kwonly-semdt-pushed3`).
-- Checks at `1c987e02dc`: 0 positional; `unit_losses` empty; mypy `call-arg` diff only the known `Scale`/`connect`; import sweep equals main; ORM interfaces identical.
-- Force-pushed with a lease (approved); merge probe at `1c987e02dc` against `38e92ca714`: clean. PR description updated (706 old violations; items main took over dropped).
+- CI on `1c987e02dc`: 4 failures from replay merge damage; fixed, amended into methods `bf31f1803c`, force-pushed with a lease; merge probe clean.
 
 ## Next
-- Read the CI on `1c987e02dc`; small_packages' rule check stays red (the user's call). 7 requested code owners have not reviewed yet.
+- Read CI on `bf31f1803c`; small_packages stays red until commit 3.
+- Commit 3: template, world.py, collision_checking done; rest in progress.
+
