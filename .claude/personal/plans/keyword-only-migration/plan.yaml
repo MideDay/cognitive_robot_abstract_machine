@@ -32,29 +32,6 @@ tracks:
   name: Leaf packages
   wave: leaves
 items:
-- id: semantic-digital-twin
-  title: Make semantic_digital_twin's dataclass fields and method parameters keyword-only
-  branch: refactor/dataclass_pure_kwargs_semantic_digital_twin
-  pull_request_number: 1084
-  track: in-flight
-  blockers:
-    - >-
-      CI on d9c271e27c (read 2026-12-03): 25 pass, small_packages included; experiments fails only
-      on a timeout of test_entry_point_writes_objects_across_its_own_worker_processes (passes in
-      43-80 s elsewhere); a re-run awaits the user.
-    - >-
-      Review: 3 approvals predate the force-pushes; 7 requested code owners have not reviewed
-      (review decision REVIEW_REQUIRED).
-  depends_on: []
-  status: in progress
-  recommended_model: opus
-  notes: 'Two local commits on main 81bf3ace24 (fields 1afa0bb6a5, methods ace404badc) in
-    worktree ~/libs/cognitive_robot_abstract_machine-main; replay details in plan peppy-bumblebee.
-    Coraplex merged first (#1076), so this branch reruns the catch-up codemods over coraplex''s
-    new code; RecordingRobotSpecification.spawn already has its *, and SimulationThatCountsItsSteps.step_simulation
-    gets it in the working-tree fix.
-
-    '
 - id: physics-simulators
   title: Make physics_simulators' dataclass fields and method parameters keyword-only
   track: libraries
@@ -99,16 +76,14 @@ items:
 - id: segmind
   title: Make segmind's dataclass fields and method parameters keyword-only
   track: leaves
-  depends_on:
-  - semantic-digital-twin
+  depends_on: []
   status: not started
   recommended_model: sonnet
   notes: 'Survey on 2026-11-26: 38 dataclasses and 90 methods in 20 files, plus its tests.'
 - id: root-package
   title: Make the root package and the top-level test helpers keyword-only
   track: leaves
-  depends_on:
-  - semantic-digital-twin
+  depends_on: []
   status: not started
   recommended_model: haiku
   notes: 'cognitive_robot_abstract_machine/ (exceptions, orm_generation, orm_interfaces),
@@ -118,8 +93,7 @@ items:
 - id: experiments
   title: Make experiments' dataclass fields and method parameters keyword-only
   track: leaves
-  depends_on:
-  - semantic-digital-twin
+  depends_on: []
   status: not started
   recommended_model: opus
   notes: 'Last: it calls every other package and nothing imports it. Survey on 2026-11-26:
@@ -127,4 +101,4 @@ items:
     its demonstration overrides.
 
     '
-landed_item_count: 2
+landed_item_count: 3
