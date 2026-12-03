@@ -39,9 +39,8 @@ items:
   track: in-flight
   blockers:
     - >-
-      Local commits a661897604 (renames for krrood check) and d9c271e27c (lidar stand-ins
-      keyword-only) on top of pushed 394c5c706e; not pushed, awaiting the user's go-ahead. Local
-      rule check clean.
+      CI on d9c271e27c (pushed 2026-12-03 with the renames and stand-in fix; merge probe clean
+      against main 7c9c03dc6e) not read yet.
     - >-
       Review: 3 approvals predate the force-pushes; 7 requested code owners have not reviewed
       (review decision REVIEW_REQUIRED).
