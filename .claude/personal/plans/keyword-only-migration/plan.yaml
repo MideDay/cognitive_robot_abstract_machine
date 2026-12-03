@@ -39,11 +39,12 @@ items:
   track: in-flight
   blockers:
     - >-
-      CI on 1c987e02dc (pushed 2026-12-03, merge probe clean against main 38e92ca714) not read yet;
-      small_packages' rule check stays red (the user's call).
+      CI on bf31f1803c (force-pushed 2026-12-03, merge probe clean against main 38e92ca714) not read
+      yet; it carries the fix for the replay damage CI found on 1c987e02dc. small_packages' rule
+      check stays red until the local commit 3 lands.
     - >-
-      Review: 3 approvals predate the force-push; 7 requested code owners have not reviewed (review
-      decision REVIEW_REQUIRED).
+      Review: 3 approvals predate the force-pushes; 7 requested code owners have not reviewed
+      (review decision REVIEW_REQUIRED).
   depends_on: []
   status: in progress
   recommended_model: opus
