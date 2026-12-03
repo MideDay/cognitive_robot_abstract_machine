@@ -39,8 +39,9 @@ items:
   track: in-flight
   blockers:
     - >-
-      CI on 394c5c706e (pushed 2026-12-03, merge probe clean against main 90394b0ff9) not read yet;
-      it should turn small_packages' rule check green.
+      CI on 394c5c706e (read 2026-12-03): 25 pass; small_packages still fails at its rule check on
+      the 23 naming violations (prepositions, builtin names, a loop variable), which need renames
+      the user has not approved; its tests never run.
     - >-
       Review: 3 approvals predate the force-pushes; 7 requested code owners have not reviewed
       (review decision REVIEW_REQUIRED).
