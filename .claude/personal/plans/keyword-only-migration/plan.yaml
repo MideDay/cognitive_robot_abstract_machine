@@ -39,9 +39,8 @@ items:
   track: in-flight
   blockers:
     - >-
-      CI on bf31f1803c (read 2026-12-03): only small_packages fails, at its krrood check rule step;
-      local commit 3 394c5c706e (docstrings and type hints, unpushed) fixes it, pending the user's
-      decision to push.
+      CI on 394c5c706e (pushed 2026-12-03, merge probe clean against main 90394b0ff9) not read yet;
+      it should turn small_packages' rule check green.
     - >-
       Review: 3 approvals predate the force-pushes; 7 requested code owners have not reviewed
       (review decision REVIEW_REQUIRED).
