@@ -39,10 +39,16 @@ items:
   track: in-flight
   blockers:
     - >-
-      CI rerun of experiments, krrood, small_packages (attempt 2, started by davidprueser 2026-11-27
-      15:23 UTC) not read yet. small_packages' rule check stays red (user's call).
+      main moved to 38e92ca714 (35 merged PRs since 5c65530b6d); the merge probe of cf65425f18
+      against it on 2026-12-03 conflicts in semDT, coraplex, experiments, giskardpy, robokudo,
+      segmind and their tests. Needs a replay with the catch-up codemods, then a force-push the user
+      approves.
+    - >-
+      CI at cf65425f18: krrood fails, 20 tests in test_mesh_three_graph_visualizer.py call semDT's
+      PrefixedName and ShapeCollection positionally (no sweep covered krrood_test). small_packages'
+      rule check stays red (user's call). 7 requested code owners have not reviewed.
   depends_on: []
-  status: in progress
+  status: blocked
   recommended_model: opus
   notes: 'Two local commits on main 81bf3ace24 (fields 1afa0bb6a5, methods ace404badc) in
     worktree ~/libs/cognitive_robot_abstract_machine-main; replay details in plan peppy-bumblebee.
