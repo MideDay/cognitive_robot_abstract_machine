@@ -1,3 +1,7 @@
+"""
+Reading URDF files into worlds.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -10,18 +14,18 @@ from semantic_digital_twin.adapters.package_resolver import (
     CompositePathResolver,
     PathResolver,
 )
-from semantic_digital_twin.adapters.world_model_parser import WorldModelParser
+from semantic_digital_twin.world_source import WorldModelParser
 from semantic_digital_twin.datastructures.prefixed_name import PrefixedName
 from semantic_digital_twin.exceptions import (
     NegativeConnectionVelocity,
     MissingURDFJointAxisError,
     ZeroLengthURDFJointAxisError,
 )
-from semantic_digital_twin.spatial_types.spatial_types import (
-    HomogeneousTransformationMatrix,
-    Point3,
+from krrood_spatial_math.spatial_types import (
+    HomogeneousTransformationMatrix3Dimensional,
+    Point3Dimensional,
     RotationMatrix,
-    Vector3,
+    Vector3Dimensional,
 )
 from semantic_digital_twin.utils import (
     suppress_stdout_stderr,
@@ -29,10 +33,11 @@ from semantic_digital_twin.utils import (
     robot_name_from_urdf_string,
 )
 from semantic_digital_twin.world import World
-from semantic_digital_twin.world_description.connection_properties import JointDynamics
+from semantic_digital_twin.world_description.connection_properties import (
+    JointDynamics,
+)
 from semantic_digital_twin.world_description.connections import (
-    RevoluteConnection,
-    PrismaticConnection,
+    ScrewAxisConnection,
     FixedConnection,
     Connection6DoF,
 )
@@ -57,9 +62,9 @@ from semantic_digital_twin.world_description.shape_collection import ShapeCollec
 from semantic_digital_twin.world_description.world_entity import Body, Connection
 
 connection_type_map = {  # 'unknown': JointType.UNKNOWN,
-    "revolute": RevoluteConnection,
-    "continuous": RevoluteConnection,
-    "prismatic": PrismaticConnection,
+    "revolute": ScrewAxisConnection,
+    "continuous": ScrewAxisConnection,
+    "prismatic": ScrewAxisConnection,
     "floating": Connection6DoF,
     # 'planar': JointType.PLANAR,
     "fixed": FixedConnection,
@@ -219,12 +224,9 @@ class URDFParser(WorldModelParser):
             use_visual_as_collision_backup=use_visual_as_collision_backup,
         )
 
-    def parse(self) -> World:
+    def create_world(self) -> World:
         for joint in self.parsed.joints:
-            if connection_type_map.get(joint.type) in (
-                RevoluteConnection,
-                PrismaticConnection,
-            ):
+            if connection_type_map.get(joint.type) is ScrewAxisConnection:
                 urdf_joint_axis(joint)
 
         prefix = self.parsed.name
@@ -282,7 +284,7 @@ class URDFParser(WorldModelParser):
         translation_offset = getattr(joint.origin, "xyz", [0, 0, 0])
         rotation_offset = getattr(joint.origin, "rpy", [0, 0, 0])
 
-        parent_T_connection = HomogeneousTransformationMatrix.from_xyz_rpy(
+        parent_T_connection = HomogeneousTransformationMatrix3Dimensional.from_xyz_rpy(
             x=translation_offset[0],
             y=translation_offset[1],
             z=translation_offset[2],
@@ -328,9 +330,17 @@ class URDFParser(WorldModelParser):
             parent_T_connection_expression=parent_T_connection,
             multiplier=multiplier,
             offset=offset,
-            axis=Vector3(*urdf_joint_axis(joint), reference_frame=parent),
             raw_dof=dof,
             dynamics=self.parse_dynamics(joint),
+            screw_axis=(
+                ScrewAxisConnection.create_prismatic_screw_axis(
+                    axis=Vector3Dimensional(*urdf_joint_axis(joint))
+                )
+                if joint.type == "prismatic"
+                else ScrewAxisConnection.create_revolute_screw_axis(
+                    axis=Vector3Dimensional(*urdf_joint_axis(joint))
+                )
+            ),
         )
         return result
 
@@ -410,7 +420,7 @@ class URDFParser(WorldModelParser):
 
         return Inertial(
             mass=link.inertial.mass,
-            center_of_mass=Point3(*center_of_mass, reference_frame=body),
+            center_of_mass=Point3Dimensional(*center_of_mass, reference_frame=body),
             inertia=inertia_in_link_frame,
         )
 
@@ -429,7 +439,7 @@ class URDFParser(WorldModelParser):
         res = []
         for i, geom in enumerate(geometry):
             params = (*(geom.origin.xyz + geom.origin.rpy),) if geom.origin else ()
-            origin_transform = HomogeneousTransformationMatrix.from_xyz_rpy(
+            origin_transform = HomogeneousTransformationMatrix3Dimensional.from_xyz_rpy(
                 *params, reference_frame=body
             )
             if isinstance(geom.geometry, urdfpy.Box):

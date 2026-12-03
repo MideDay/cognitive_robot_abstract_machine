@@ -8,7 +8,7 @@ import pytest
 from giskardpy.motion_statechart.graph_node import velocity_convergence_expression
 from krrood.symbolic_math.symbolic_math import FloatVariable
 from semantic_digital_twin.datastructures.prefixed_name import PrefixedName
-from semantic_digital_twin.spatial_types.derivatives import DerivativeMap
+from semantic_digital_twin.world_description.derivatives import DerivativeMap
 from semantic_digital_twin.world import World
 from semantic_digital_twin.world_description.degree_of_freedom import (
     DegreeOfFreedom,
@@ -84,7 +84,7 @@ def convergence_of(
 
 class TestVelocityConvergenceExpression:
     def test_a_degree_of_freedom_without_a_velocity_limit_is_skipped(
-        self, world, context
+        self, *, world, context
     ):
         """
         A joint without a velocity limit is excluded rather than failing the expression.
@@ -99,7 +99,7 @@ class TestVelocityConvergenceExpression:
             context, [limited]
         )
 
-    def test_a_limited_degree_of_freedom_is_checked(self, world, context):
+    def test_a_limited_degree_of_freedom_is_checked(self, *, world, context):
         """
         Skipping the unlimited ones must not skip the limited ones too.
         """
