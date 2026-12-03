@@ -39,8 +39,9 @@ items:
   track: in-flight
   blockers:
     - >-
-      CI on d9c271e27c (pushed 2026-12-03 with the renames and stand-in fix; merge probe clean
-      against main 7c9c03dc6e) not read yet.
+      CI on d9c271e27c (read 2026-12-03): 25 pass, small_packages included; experiments fails only
+      on a timeout of test_entry_point_writes_objects_across_its_own_worker_processes (passes in
+      43-80 s elsewhere); a re-run awaits the user.
     - >-
       Review: 3 approvals predate the force-pushes; 7 requested code owners have not reviewed
       (review decision REVIEW_REQUIRED).
