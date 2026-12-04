@@ -12,7 +12,8 @@
   tests pass; `krrood check` and positional checkers clean; mypy shows no new error.
 - Merged cram2 main `3cb68b75d4` as `6fd9a96e16` (no conflicts); ORM regenerated, checks clean, same test results.
 - PR text: `~/.claude/plans/keyword-only-segmind.files/pr_body.md`.
+- Pushed `6fd9a96e16` to `work`; cram2 main had no newer commit.
 
 ### Next
-- Push to `work` (asking first).
-- User opens the draft PR; then `plan.item_bootstrap update --pull-request-number`.
+- User opens the draft PR with `api-break` and talks the break over with the code owners.
+- Then `plan.item_bootstrap update --pull-request-number`.
