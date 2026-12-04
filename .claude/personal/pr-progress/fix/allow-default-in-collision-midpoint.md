@@ -3,10 +3,11 @@
 - Leave `has_position_limits` (`or` vs `and`) out; it needs the author's decision
 
 ### Done
-- cram2 #1134 ready, head 9123d1a641; CI all green at 9123d1a641
+- cram2 #1134 ready; labels bug-fix + api-break set
 - Approved by LucaKro (semDT code owner) and J-Schaefer; no review comments
-- merge-probe CLEAN into origin/main 4bc15fa959 (2026-12-03)
+- Main merged in (39802fea54); semDT CI failed: new test called get_semantic_annotations_by_type positionally
+- Fixed by keyword in fc174ce55a, pushed 2026-12-04; test passes locally
 
 ### Next
-- User adds label bug-fix (only api-break set)
+- Watch CI at fc174ce55a until green
 - Merge is the user's / maintainers'
