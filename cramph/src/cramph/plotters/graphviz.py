@@ -67,7 +67,7 @@ class ConditionDependency:
         )
 
 
-def format_condition_text(text: str, color_constants: bool = False) -> str:
+def format_condition_text_renamed_for_label_test(text: str, color_constants: bool = False) -> str:
     """
     Rewrites the part of a condition that is not a term for display in an HTML label.
 
