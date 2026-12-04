@@ -1,2 +1,3 @@
 refactor/dataclass_pure_kwargs_physics_simulators	keyword-only-migration
 refactor/dataclass_pure_kwargs_domain_models	keyword-only-migration
+refactor/dataclass_pure_kwargs_segmind	keyword-only-migration

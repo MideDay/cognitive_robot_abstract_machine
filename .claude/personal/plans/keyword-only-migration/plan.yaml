@@ -80,6 +80,7 @@ items:
 - id: segmind
   title: Make segmind's dataclass fields and method parameters keyword-only
   track: leaves
+  branch: refactor/dataclass_pure_kwargs_segmind
   depends_on: []
   status: in progress
   recommended_model: sonnet
