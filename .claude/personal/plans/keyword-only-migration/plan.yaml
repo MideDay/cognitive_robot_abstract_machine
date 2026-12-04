@@ -32,19 +32,6 @@ tracks:
   name: Leaf packages
   wave: leaves
 items:
-- id: physics-simulators
-  title: Make physics_simulators' dataclass fields and method parameters keyword-only
-  track: libraries
-  branch: refactor/dataclass_pure_kwargs_physics_simulators
-  session: https://claude.ai/code/session_012wb1epWEYVW61KiAfW3Udw
-  pull_request_number: 1145
-  depends_on: []
-  status: in progress
-  recommended_model: sonnet
-  notes: 'Survey on 2026-11-26: 7 dataclasses and 47 methods in 2 files, plus its tests. semDT''s
-    multi_sim hands it callbacks and overrides, which may need @called_positionally.
-
-    '
 - id: domain-models
   title: Make the domain_models packages' dataclass fields and method parameters keyword-only
   track: libraries
@@ -53,11 +40,12 @@ items:
   depends_on: []
   status: in progress
   recommended_model: haiku
-  notes: >
-    Pushed to work at a0b1a2a006: fields, method parameters with call sites in every package and
-    doc, krrood check fixes. Tests: krrood_spatial_math 805 passed; semDT grasp and targeted tests
-    passed. Next: the user opens the draft PR from the pr_body.md in the item's scratch folder, with
-    api-break.
+  notes: 'Pushed to work at a0b1a2a006: fields, method parameters with call sites in every
+    package and doc, krrood check fixes. Tests: krrood_spatial_math 805 passed; semDT grasp
+    and targeted tests passed. Next: the user opens the draft PR from the pr_body.md in the
+    item''s scratch folder, with api-break.
+
+    '
 - id: probabilistic-model
   title: Make probabilistic_model's dataclass fields and method parameters keyword-only
   track: libraries
@@ -106,4 +94,4 @@ items:
     its demonstration overrides.
 
     '
-landed_item_count: 3
+landed_item_count: 4
