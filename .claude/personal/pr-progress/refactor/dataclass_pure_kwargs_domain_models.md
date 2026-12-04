@@ -1,11 +1,9 @@
 ## Plan
-- Fields, method parameters with call sites in every package and doc, krrood check fixes (3 commits).
+- Nothing left for this branch.
 
 ## Done
-- Pushed to work at a0b1a2a006 (bootstrap 27a7a243ee, fields 8806b356d0, methods f0e1dcc4a9).
-- krrood check --since main: clean. Tests: krrood_spatial_math 805 passed.
-- Draft PR cram2 #1147 opened.
+- PR cram2 #1147 merged into main at dbb036ec9b.
+- Plan item domain-models recorded as done.
 
 ## Next
-- Add labels api-break and maintenance (no label rights on cram2; the user adds them).
-- Discuss the break with the CODEOWNERS of the affected frameworks before review is requested.
+- None for this item. Other keyword-only items in the plan continue on their own branches.
