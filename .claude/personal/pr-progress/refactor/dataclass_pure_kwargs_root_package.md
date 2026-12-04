@@ -4,11 +4,12 @@ Plan
 - Format with krrood format, check changed lines with krrood check, run the affected tests
 
 Done
-- Codemod (scratch, not committed) converted 66 dataclasses and methods, and keywordized their call sites repo-wide
-- Hand fixes: answer_query is @called_positionally (ROS ActionServer callback); OrmBuild.stated_on calls; setup_workspace.py docstring, return annotations, future import; two docstrings shortened to 4 prose lines
-- Tests green: root package 88 passed; cramph and giskardpy/coraplex JSON round trips 57 and 200 passed; coraplex plan statechart 16 passed; sdt ROS publishers 49 passed; giskardpy gripper + franka 12 passed, 1 skipped
-- Nothing committed or pushed yet
+- Three commits on refactor/dataclass_pure_kwargs_root_package, pushed to work (the fork): e5f64dda19 fields, 9fbd876a25 methods; the check fixes were folded into the method commit
+- Codemod (scratch) plus hand fixes: answer_query is @called_positionally; OrmBuild.stated_on and .builds calls; setup_workspace.py docstring, future import, return annotations
+- Tests green on 9fbd876a25: root package 88; cramph round trips 57; giskardpy/coraplex round trips 200; coraplex plan statechart 16; sdt ROS publishers 49; giskardpy gripper + franka 12 passed, 1 skipped
+- Draft PR not opened yet: the user opens it (https://github.com/MideDay/cognitive_robot_abstract_machine/pull/new/refactor/dataclass_pure_kwargs_root_package)
 
 Next
-- Ask the user: commit (split into fields / methods / check fixes as the standing rule says) and push to work
-- User opens the draft PR with api-break; description states the break and the migration
+- User opens the draft PR with api-break and maintenance labels; description from scratch file pr_body.md
+- Discuss the break with the code owners in .github/CODEOWNERS before review
+- Then record the plan item's bootstrap with its PR number
