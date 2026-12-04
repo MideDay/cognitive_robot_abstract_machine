@@ -13,10 +13,10 @@
 - Merged cram2 main `3cb68b75d4` as `6fd9a96e16` (no conflicts); ORM regenerated, checks clean, same test results.
 - PR text: `~/.claude/plans/keyword-only-segmind.files/pr_body.md`.
 - Pushed `6fd9a96e16` to `work`; cram2 main had no newer commit.
-- Merged cram2 main `dbb036ec9b` (with #1147) as `99c4fbfc31`, local only: no conflicts, no catch-up fix needed; `krrood check` and positional checkers clean; same test results; PR statistics unchanged.
-
+- Merged cram2 main `dbb036ec9b` (with #1147) as `99c4fbfc31`: no conflicts, no catch-up fix needed; `krrood check` and positional checkers clean; same test results; PR statistics unchanged.
 - Pushed `99c4fbfc31` to `work`; merge probe against cram2 main `b48f5d64be` clean.
+- Opened draft PR cram2 #1152 (user asked) and recorded it in the plan.
 
 ### Next
-- User opens the draft PR with `api-break` and talks the break over with the code owners.
-- Then `plan.item_bootstrap update --pull-request-number`.
+- Check CI and the `api-break` label on #1152.
+- User talks the break over with the code owners before requesting review.
