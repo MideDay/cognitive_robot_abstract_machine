@@ -6,8 +6,7 @@
 - cram2 #1134 ready; labels bug-fix + api-break set
 - Approved by LucaKro (semDT code owner) and J-Schaefer; no review comments
 - Main merged in (39802fea54); semDT CI failed: new test called get_semantic_annotations_by_type positionally
-- Fixed by keyword in fc174ce55a, pushed 2026-12-04; test passes locally
+- Fixed by keyword in fc174ce55a, pushed 2026-12-04; CI all green at fc174ce55a, still APPROVED, merge state CLEAN
 
 ### Next
-- Watch CI at fc174ce55a until green
 - Merge is the user's / maintainers'
