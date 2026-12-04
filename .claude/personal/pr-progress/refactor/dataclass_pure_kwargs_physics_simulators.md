@@ -8,5 +8,5 @@
 - Read 2026-12-04 at `f0f8063104`: merge probe CLEAN against main `1135480d48`; `krrood check --since origin/main` exit 0; tests with CI=true, ORM regenerated: physics_simulators 25, cramph pacer 12, semDT adapters 54, multi_sim 41, robots 53, giskardpy 1+2, coraplex 1, experiments live session 15 - all pass. No CI has run (no PR).
 
 ## Next
-- Draft PR cram2 #1145 opened 2026-12-04 at `f0f8063104`; the user adds `api-break` (no label rights) and marks it ready when wanted; then watch its CI.
+- PR cram2 #1145 is ready for review (`api-break`, `maintenance`); CI read 2026-12-04 at `f0f8063104`: all 26 checks pass (3 skipped). Await review.
 - Ask whether the never-constructed `MujocoRenderer` can be removed (separately).
