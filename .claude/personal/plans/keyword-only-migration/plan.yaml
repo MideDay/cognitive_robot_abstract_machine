@@ -32,20 +32,6 @@ tracks:
   name: Leaf packages
   wave: leaves
 items:
-- id: domain-models
-  title: Make the domain_models packages' dataclass fields and method parameters keyword-only
-  track: libraries
-  branch: refactor/dataclass_pure_kwargs_domain_models
-  session: https://mideday.github.io/plans/MideDay/cognitive_robot_abstract_machine/
-  depends_on: []
-  status: in progress
-  recommended_model: haiku
-  notes: 'Pushed to work at a0b1a2a006: fields, method parameters with call sites in every
-    package and doc, krrood check fixes. Tests: krrood_spatial_math 805 passed; semDT grasp
-    and targeted tests passed. Next: the user opens the draft PR from the pr_body.md in the
-    item''s scratch folder, with api-break.
-
-    '
 - id: probabilistic-model
   title: Make probabilistic_model's dataclass fields and method parameters keyword-only
   track: libraries
@@ -94,4 +80,4 @@ items:
     its demonstration overrides.
 
     '
-landed_item_count: 4
+landed_item_count: 5
