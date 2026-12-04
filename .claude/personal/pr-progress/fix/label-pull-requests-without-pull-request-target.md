@@ -6,5 +6,5 @@
 - PR cram2 #1150 opened, marked ready 2026-12-04, label `bug-fix` set, review requested from a code owner.
 
 ## Next
-- CI read 2026-12-04 at `f2a7c9ec83`: 6 pass, 3 skipped, 20 pending - read again before calling it green.
+- CI read 2026-12-04 at `f2a7c9ec83`: all 26 checks pass (3 skipped). Await review.
 - After merge, check the next push to any open PR gets its file labels.
