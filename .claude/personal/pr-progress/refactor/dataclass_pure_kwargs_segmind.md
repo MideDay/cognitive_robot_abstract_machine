@@ -15,7 +15,8 @@
 - Pushed `6fd9a96e16` to `work`; cram2 main had no newer commit.
 - Merged cram2 main `dbb036ec9b` (with #1147) as `99c4fbfc31`, local only: no conflicts, no catch-up fix needed; `krrood check` and positional checkers clean; same test results; PR statistics unchanged.
 
+- Pushed `99c4fbfc31` to `work`; merge probe against cram2 main `b48f5d64be` clean.
+
 ### Next
-- Push `99c4fbfc31` to `work` (asking first).
 - User opens the draft PR with `api-break` and talks the break over with the code owners.
 - Then `plan.item_bootstrap update --pull-request-number`.
