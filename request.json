@@ -1,0 +1,9 @@
+{
+  "kind": "pull-request-report",
+  "request_identifier": "e52f2539d8623708",
+  "upstream": "cram2/cognitive_robot_abstract_machine",
+  "fork_owner": "MideDay",
+  "pull_request": null,
+  "branch": "refactor/dataclass_pure_kwargs_physics_simulators",
+  "failure_logs": false
+}
