@@ -54,10 +54,10 @@ items:
   status: in progress
   recommended_model: haiku
   notes: >
-    Survey 2026-12-04 (krrood check --all-lines, 65 files): 10 dataclasses take fields positionally,
-    38 methods take positional parameters, all in krrood_spatial_math. Plan: commit 1 kw_only fields
-    and keyword constructor calls; commit 2 `*` on methods and keyword call sites in every package;
-    optional commit 3 for lines touched. Overlap: open PR 1132 touches domain_models/README.md only.
+    Pushed to work at a0b1a2a006: fields, method parameters with call sites in every package and
+    doc, krrood check fixes. Tests: krrood_spatial_math 805 passed; semDT grasp and targeted tests
+    passed. Next: the user opens the draft PR from the pr_body.md in the item's scratch folder, with
+    api-break.
 - id: probabilistic-model
   title: Make probabilistic_model's dataclass fields and method parameters keyword-only
   track: libraries
