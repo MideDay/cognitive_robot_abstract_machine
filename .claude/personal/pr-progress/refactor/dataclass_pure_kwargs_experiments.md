@@ -1,11 +1,10 @@
 ## Plan
-- Commit 1: `kw_only=True` on experiments' 187 positional dataclasses (src + tests), keywords at every constructor call (codemod `kwonly_dataclasses.py`, retargeted copy in `~/.claude/plans/keyword-only-experiments.files/`).
-- Commit 2: `*` on its 225 positional methods, keywords at call sites; `@called_positionally` for foreign callers.
+- Commit 2: `*` on experiments' 225 positional methods, keywords at call sites (in the working tree, tests running: `runs/methods1`).
 - Commit 3 (optional): krrood check fixes on the touched lines.
-- Unimportable modules by hand: robocasa_set_export.py, robocasa_kitchen_demo.py, ormatic_experiments/maintainability.py, live_session cell_scripts.
-- Verify: positional checker reports 0; ast-parse; mypy --check-untyped-defs diff vs baseline; test/experiments_test with CI=true in a capped scope.
-- Ask before every commit and push; push to `work` only; user opens the draft PR (api-break).
+- Then ask to push to `work`; user opens the draft PR from `~/.claude/plans/keyword-only-experiments.files/pr_body.md` (api-break, maintenance).
 ## Done
-- Branch cut locally from main 0964c66047; nothing committed or pushed (user's choice).
+- Branch `refactor/dataclass_pure_kwargs_experiments` from main 0964c66047 (local, not pushed by user's choice).
+- Commit 1 `512aaaddf2`: 187 dataclasses kw_only, 0 positional fields left.
+- Methods: codemod + hand fixes (Enum classmethods `ConditionKind.of`, `ConstantCondition.stated_by`; `pool.submit` passes keywords to `_process_room_shard`). Checker: 0 left; mypy no new errors.
 ## Next
-- Run the fields codemod.
+- Read `runs/methods1`; compare any failure against main.
