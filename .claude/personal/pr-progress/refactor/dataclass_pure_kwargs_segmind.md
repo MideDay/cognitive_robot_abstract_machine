@@ -13,9 +13,10 @@
 - 2026-12-04 at `99c4fbfc31`: merge probe against cram2 main `b48f5d64be` clean; all CI checks passed except
   `experiments`, cancelled at the 60 min limit with 470 of 486 passed, 0 failed (run 47362345346, job 145145015908).
   Slow runner: dependency install and ORM build there took about 4x as long as in the main run of the same day.
+- 2026-12-04 17:29 (user asked): merged cram2 main `b48f5d64be` as `4d87d66b73` (no conflicts), ORM regenerated,
+  `krrood check` and positional checkers clean, local tests not rerun; pushed to `work`, CI restarted.
 
 ### Next
-- Rerun the `experiments` job: needs a maintainer (no push right on cram2), or a new push to the branch
-  (merge cram2 main; ask before commit and push).
-- Restart the watcher after that: `python3 ~/.claude/plans/keyword-only-segmind.files/watch_ci.py 1152`.
+- Check the CI of `4d87d66b73` (CI run 47376441396), above all the `experiments` job.
+- Restart the watcher if wanted: `python3 ~/.claude/plans/keyword-only-segmind.files/watch_ci.py 1152`.
 - User talks the break over with the code owners.
