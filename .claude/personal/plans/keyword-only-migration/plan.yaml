@@ -37,6 +37,7 @@ items:
   track: libraries
   branch: refactor/dataclass_pure_kwargs_physics_simulators
   session: https://claude.ai/code/session_012wb1epWEYVW61KiAfW3Udw
+  pull_request_number: 1145
   depends_on: []
   status: in progress
   recommended_model: sonnet
