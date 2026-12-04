@@ -10,11 +10,12 @@
   positional checkers passed there.
 - PR cram2 #1152 opened, recorded in the plan, marked ready for review by the user; `api-break` label set.
 - Unused methods are kept; their PR description section was removed (user request).
-- 2026-12-04 17:11 at `99c4fbfc31`: merge probe against cram2 main `b48f5d64be` clean; no comments or reviews;
-  all CI checks passed except the `experiments` job, still running (started 16:21, 60 min limit).
+- 2026-12-04 at `99c4fbfc31`: merge probe against cram2 main `b48f5d64be` clean; all CI checks passed except
+  `experiments`, cancelled at the 60 min limit with 470 of 486 passed, 0 failed (run 47362345346, job 145145015908).
+  Slow runner: dependency install and ORM build there took about 4x as long as in the main run of the same day.
 
 ### Next
-- Check the result of the `experiments` job (run 47362345346, job 145145015908); if it failed or timed out,
-  report it and ask before rerunning or pushing anything. It usually takes 11-17 min.
-- Restart the watcher if wanted: `python3 ~/.claude/plans/keyword-only-segmind.files/watch_ci.py 1152`.
+- Rerun the `experiments` job: needs a maintainer (no push right on cram2), or a new push to the branch
+  (merge cram2 main; ask before commit and push).
+- Restart the watcher after that: `python3 ~/.claude/plans/keyword-only-segmind.files/watch_ci.py 1152`.
 - User talks the break over with the code owners.
