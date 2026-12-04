@@ -81,7 +81,7 @@ items:
   title: Make segmind's dataclass fields and method parameters keyword-only
   track: leaves
   depends_on: []
-  status: not started
+  status: in progress
   recommended_model: sonnet
   notes: 'Survey on 2026-11-26: 38 dataclasses and 90 methods in 20 files, plus its tests.'
 - id: root-package
