@@ -47,13 +47,16 @@ items:
 - id: domain-models
   title: Make the domain_models packages' dataclass fields and method parameters keyword-only
   track: libraries
+  branch: refactor/dataclass_pure_kwargs_domain_models
+  session: https://mideday.github.io/plans/MideDay/cognitive_robot_abstract_machine/
   depends_on: []
-  status: not started
+  status: in progress
   recommended_model: haiku
-  notes: 'krrood_spatial_math, krrood_compute_resources and krrood_synchronization, and test/krrood_spatial_math_test.
-    Survey on 2026-11-26: 19 dataclasses and 83 methods in 3 files.
-
-    '
+  notes: >
+    Survey 2026-12-04 (krrood check --all-lines, 65 files): 10 dataclasses take fields positionally,
+    38 methods take positional parameters, all in krrood_spatial_math. Plan: commit 1 kw_only fields
+    and keyword constructor calls; commit 2 `*` on methods and keyword call sites in every package;
+    optional commit 3 for lines touched. Overlap: open PR 1132 touches domain_models/README.md only.
 - id: probabilistic-model
   title: Make probabilistic_model's dataclass fields and method parameters keyword-only
   track: libraries
