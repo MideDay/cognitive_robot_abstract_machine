@@ -3,7 +3,8 @@
 
 ## Done
 - 2026-12-04: commit `f2a7c9ec83`, pushed to `work`; actionlint clean. Verified on the fork (default branch switched temporarily, test PR MideDay#2 got `Cramph` + `api-break`; cleaned up, default back to `main`, cloned labels left in the fork).
-- Draft PR cram2 #1150 opened; label `bug-fix` to be set by someone with label rights.
+- PR cram2 #1150 opened, marked ready 2026-12-04, label `bug-fix` set, review requested from a code owner.
 
 ## Next
-- User marks #1150 ready; after merge, check the next push to any open PR gets its file labels.
+- CI read 2026-12-04 at `f2a7c9ec83`: 6 pass, 3 skipped, 20 pending - read again before calling it green.
+- After merge, check the next push to any open PR gets its file labels.
