@@ -8,5 +8,6 @@
 - Read 2026-12-03 on the tree of `620a713174`: positional checkers 0 new findings; `krrood check --since origin/main` clean; version tests pass except segmind's, caused by a git-ignored generated ORM file locally (passes on clean main). Tests with CI=true: physics_simulators 25, cramph pacer 12, semDT adapters 54, multi_sim 41, robots 53, giskardpy 1+2, coraplex 1, experiments live session 15 - all pass. No CI has run (no PR).
 
 ## Next
+- 2026-12-04 resolve (still no PR; main `1135480d48` 79 commits ahead, merge probe CONFLICTS in cramph `executor.py`, live-session `swing_the_hinge.py` and 6 semDT MuJoCo tests): merge main, resolve the conflicts keeping main's content in keyword form, rerun the catch-up checkers over what main added, re-check and re-test the touched packages, then ask before commit and push.
 - The user opens the draft PR from `.files/pr_body.md` (updated for krrood-core) and adds `api-break`; then record its number with `plan.item_bootstrap update --pull-request-number`.
 - Ask whether the never-constructed `MujocoRenderer` can be removed (separately).
