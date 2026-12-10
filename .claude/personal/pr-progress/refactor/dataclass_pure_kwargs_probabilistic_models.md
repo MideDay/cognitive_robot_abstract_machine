@@ -9,6 +9,4 @@
   regenerated ORM interfaces where the folder needs them. PM and krrood tests not rerun: main changed neither.
 
 ### Next
-- Push the corrected description (`pr_body.md`: `TimedCall.of` and the `experiments` dataclasses came with #1176)
-  once the user agrees.
 - The user sets the labels `api-break`, `maintenance` and discusses the break with tomsch420 before review.
