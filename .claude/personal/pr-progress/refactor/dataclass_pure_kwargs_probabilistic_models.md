@@ -5,10 +5,11 @@
 3. Verify: positional checkers, mypy, tests in capped batches against a baseline.
 
 ### Done
-- Local commits: dataclasses, method parameters, merge of main (#1172), its call sites, then check fixes for
-  type hints, docstrings and nesting (one commit each). Nothing pushed.
+- Local commits: dataclasses, method parameters, merge of main (#1172), its call sites, check fixes for type
+  hints, docstrings and nesting. Nothing pushed.
+- Full test run matches the baseline. Renames of the 21 flagged names left out at the user's request.
 
 ### Next
-- Waiting for the user's approval of new names for the 21 preposition-named methods; commit them on their own.
-- Then run all test batches again, and ask before pushing to `work`.
-- Codemods and run logs: `~/.claude/plans/keyword-only-probabilistic-models.files/`.
+- Ask to commit the two docs rebuilt without reformatting, and to push to `work`.
+- Prepare title, body and `api-break` label for the user's draft PR; record the PR number in the plan.
+- Raise the renames before the PR is marked ready: CI's rule check reports them.
