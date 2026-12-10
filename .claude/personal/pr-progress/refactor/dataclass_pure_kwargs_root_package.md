@@ -4,9 +4,9 @@ Plan
 - Format with krrood format, check changed lines with krrood check, run the affected tests
 
 Done
-- Three commits on refactor/dataclass_pure_kwargs_root_package, pushed to work (the fork): e5f64dda19 fields, 9fbd876a25 methods; the check fixes were folded into the method commit
-- Codemod (scratch) plus hand fixes: answer_query is @called_positionally; OrmBuild.stated_on and .builds calls; setup_workspace.py docstring, future import, return annotations
-- Tests green on 9fbd876a25: root package 88; cramph round trips 57; giskardpy/coraplex round trips 200; coraplex plan statechart 16; sdt ROS publishers 49; giskardpy gripper + franka 12 passed, 1 skipped
+- Three commits on refactor/dataclass_pure_kwargs_root_package, pushed to work (the fork): e5f64dda19 fields, 9fbd876a25 methods; b164f956c5 merges main (conflicts in the ORM helpers resolved by taking main's side and reapplying the keyword-only edits)
+- Merge fixes: OrmBuild.builds and OrmBuild.stated_on calls keywordized; setup_workspace.py return annotations restored; generated ORM regenerated
+- Tests green on b164f956c5: root package 89; cramph 1022 passed, 2 skipped; giskardpy motion statechart round trips 143; giskardpy ROS round trips 19; coraplex plan round trips and statechart 81; krrood check since origin/main passes
 - Draft PR not opened yet: the user opens it (https://github.com/MideDay/cognitive_robot_abstract_machine/pull/new/refactor/dataclass_pure_kwargs_root_package)
 
 Next
