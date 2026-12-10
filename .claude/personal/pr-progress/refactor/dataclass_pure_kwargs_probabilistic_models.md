@@ -6,11 +6,9 @@
 
 ### Done
 - Commit 1 `5499fe0fdd` (local only), tests match the baseline.
-- Commit 2 changes in the working tree: code, call sites and docs; no positional definitions left in the package.
-- First test pass found three wrong call sites (StepMix.fit, Layer.marginal, the grounding callback); fixed.
-- semDT users and experiments match the baseline; doc failures left are broken on main already.
+- Commit 2 in the working tree (244 files): tests match the baseline, 184 modules import, no positional
+  definitions left in the package; doc failures left are broken on main already.
 
 ### Next
-- Rerun of learning, krrood_eql and krrood_features is running (`runs/methods_fixed/`).
-- Ask before committing commit 2, then commit 3, then ask before pushing to `work`.
+- Waiting for the user's approval to commit commit 2; then commit 3, then ask before pushing to `work`.
 - Codemods and run logs: `~/.claude/plans/keyword-only-probabilistic-models.files/`.
