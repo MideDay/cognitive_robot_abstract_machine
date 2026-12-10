@@ -5,11 +5,9 @@
 3. Verify: positional checkers, mypy, tests in capped batches against a baseline.
 
 ### Done
-- Local commits: dataclasses, method parameters, merge of main (#1172), its call sites, check fixes for type
-  hints, docstrings and nesting, the two docs undone to call changes only, and the preposition renames.
-- `krrood check --since origin/main` is clean; tests match the baseline. Nothing pushed.
+- All commits pushed to `work` at `d270b5fc3c`; `krrood check --since origin/main` is clean; tests match the
+  baseline. Main's #1177 (coraplex, semDT) does not overlap; trial merge clean, not merged.
 
 ### Next
-- Ask before pushing to `work`.
 - The user opens the draft PR (body in `pr_body.md` in the `.files` folder, labels `api-break`, `maintenance`);
   then record the PR number in the plan.
