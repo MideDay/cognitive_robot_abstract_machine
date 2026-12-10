@@ -4,9 +4,11 @@
 3. Verify: positional checkers, mypy, tests in capped batches against a baseline.
 
 ### Done
-- Pushed to `work` at `d270b5fc3c`; draft cram2 #1182 opened, number recorded in the plan.
+- Draft cram2 #1182; main `1474fe53d0` merged and pushed at `1ff2979aac`, merge probe clean.
+- `krrood check --since origin/main` clean; `experiments` tests pass at `1ff2979aac` with the root conftest and
+  regenerated ORM interfaces where the folder needs them. PM and krrood tests not rerun: main changed neither.
 
 ### Next
-- Merge main (1474fe53d0): conflicts in 7 `experiments` and test files from #1176; rerun the catch-up codemods and
-  checks over #1176 and #1179's callers; ask before committing and pushing.
+- Push the corrected description (`pr_body.md`: `TimedCall.of` and the `experiments` dataclasses came with #1176)
+  once the user agrees.
 - The user sets the labels `api-break`, `maintenance` and discusses the break with tomsch420 before review.
