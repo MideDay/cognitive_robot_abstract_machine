@@ -35,8 +35,9 @@ items:
 - id: probabilistic-model
   title: Make probabilistic_model's dataclass fields and method parameters keyword-only
   track: libraries
+  branch: refactor/dataclass_pure_kwargs_probabilistic_models
   depends_on: []
-  status: not started
+  status: in progress
   recommended_model: sonnet
   notes: >
     Taken up on 2026-12-10 at the user's request; it was left to the maintainers before.
