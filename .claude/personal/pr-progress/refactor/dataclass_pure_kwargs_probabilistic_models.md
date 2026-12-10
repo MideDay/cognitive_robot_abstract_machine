@@ -6,10 +6,10 @@
 
 ### Done
 - Local commits: dataclasses, method parameters, merge of main (#1172), its call sites, check fixes for type
-  hints, docstrings and nesting. Nothing pushed.
-- Full test run matches the baseline. Renames of the 21 flagged names left out at the user's request.
+  hints, docstrings and nesting, the two docs undone to call changes only, and the preposition renames.
+- `krrood check --since origin/main` is clean; tests match the baseline. Nothing pushed.
 
 ### Next
-- Ask to commit the two docs rebuilt without reformatting, and to push to `work`.
-- Prepare title, body and `api-break` label for the user's draft PR; record the PR number in the plan.
-- Raise the renames before the PR is marked ready: CI's rule check reports them.
+- Ask before pushing to `work`.
+- The user opens the draft PR (body in `pr_body.md` in the `.files` folder, labels `api-break`, `maintenance`);
+  then record the PR number in the plan.
