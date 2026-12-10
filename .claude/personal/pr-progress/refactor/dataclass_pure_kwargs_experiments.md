@@ -1,8 +1,7 @@
 ## Plan
-- Draft PR cram2 #1176 (labels to add by the user: api-break, maintenance). CI is checked once the user marks it ready for review; no local test batches.
+- PR cram2 #1176 ready for review (labels api-break, maintenance set). Wait for review.
 ## Done
-- Fields `512aaaddf2`, methods `266ff45eeb`, krrood-check fixes + 8 approved renames `a00fe374e3`, cram2 main merged `3b6fc251b7` (pushed to work).
-- krrood check --since origin/main clean after the merge; ORM regenerates with ~/workspaces/cram sourced.
-- Plan item experiments recorded in progress with branch and PR #1176.
+- Fields `512aaaddf2`, methods `266ff45eeb`, krrood-check fixes + 8 approved renames `a00fe374e3`, cram2 main merged `3b6fc251b7`.
+- 2026-12-10: CI green at `3b6fc251b7` (19 pass, 3 skipped; experiments job pass). Merge probe CLEAN against main `6e57ea0910`; main's newer experiments change (BOSS learner) needs no keyword-only fix.
 ## Next
-- When the user marks #1176 ready: read CI, fix failures; rerun merge probe if main moved.
+- Address review threads; rerun merge probe if main moves before merging.
