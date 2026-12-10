@@ -5,10 +5,10 @@
 3. Verify: positional checkers, mypy, tests in capped batches against a baseline.
 
 ### Done
-- Commit 1 `5499fe0fdd` (local only), tests match the baseline.
-- Commit 2 in the working tree (244 files): tests match the baseline, 184 modules import, no positional
-  definitions left in the package; doc failures left are broken on main already.
+- Local commits: dataclasses, method parameters, merge of main (#1172), its call sites, then check fixes for
+  type hints, docstrings and nesting (one commit each). Nothing pushed.
 
 ### Next
-- Waiting for the user's approval to commit commit 2; then commit 3, then ask before pushing to `work`.
+- Waiting for the user's approval of new names for the 21 preposition-named methods; commit them on their own.
+- Then run all test batches again, and ask before pushing to `work`.
 - Codemods and run logs: `~/.claude/plans/keyword-only-probabilistic-models.files/`.
