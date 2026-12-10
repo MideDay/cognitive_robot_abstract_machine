@@ -70,8 +70,10 @@ items:
 - id: experiments
   title: Make experiments' dataclass fields and method parameters keyword-only
   track: leaves
+  branch: refactor/dataclass_pure_kwargs_experiments
+  pull_request_number: 1176
   depends_on: []
-  status: not started
+  status: in progress
   recommended_model: opus
   notes: 'Last: it calls every other package and nothing imports it. Survey on 2026-11-26:
     182 dataclasses and 233 methods in 49 files, plus its tests. coraplex already converted
