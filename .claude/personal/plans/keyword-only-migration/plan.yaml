@@ -37,10 +37,7 @@ items:
   track: libraries
   branch: refactor/dataclass_pure_kwargs_probabilistic_models
   pull_request_number: 1182
-  blockers:
-    - >-
-      cram2 #1182 (head d270b5fc3c) conflicts with main 1474fe53d0 in 7 experiments and test files,
-      since #1176 merged.
+  blockers: []
   depends_on: []
   status: in progress
   recommended_model: sonnet
