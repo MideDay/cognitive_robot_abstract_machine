@@ -36,10 +36,16 @@ items:
   title: Make probabilistic_model's dataclass fields and method parameters keyword-only
   track: libraries
   depends_on: []
-  status: deferred
+  status: not started
   recommended_model: sonnet
-  notes: Its maintainers (Tom Schierenbeck and others) convert it piece by piece with their
-    feature work; left to them.
+  notes: >
+    Taken up on 2026-12-10 at the user's request; it was left to the maintainers before.
+
+    The package is now krrood/krrood-probabilistic-models (modules krrood.probabilistic_models,
+    tests test/krrood_probabilistic_models_test); code owner @tomsch420, actively developed.
+
+    At ee7e7f3e29 the positional checkers report 234 dataclasses and 728 methods in its source, 7
+    and 130 in its tests. Open PR cram2 #1172 touches the package.
 - id: done-package-leftovers
   title: Convert what the migrated packages still take positionally
   track: leftovers
