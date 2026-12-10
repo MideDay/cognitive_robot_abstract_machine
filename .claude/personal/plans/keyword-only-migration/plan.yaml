@@ -61,8 +61,11 @@ items:
 - id: root-package
   title: Make the root package and the top-level test helpers keyword-only
   track: leaves
+  branch: refactor/dataclass_pure_kwargs_root_package
+  pull_request_number: 1179
+  session: 339d260a-3531-4dce-b966-3b1d4dde41df
   depends_on: []
-  status: not started
+  status: in progress
   recommended_model: haiku
   notes: 'cognitive_robot_abstract_machine/ (exceptions, orm_generation, orm_interfaces),
     the test/*.py helpers, test/dataset, test/cognitive_robot_abstract_machine_test and .github/docker/setup_workspace.py.
