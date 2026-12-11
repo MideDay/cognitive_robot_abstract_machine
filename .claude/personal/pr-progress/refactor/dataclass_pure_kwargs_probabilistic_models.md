@@ -13,6 +13,7 @@
 - LucaKro's review shows approved at `1ff2979aac`, but GitHub reads `REVIEW_REQUIRED`: ask for another look.
 - The user adds `api-break` (`maintenance` is set), discusses the break with tomsch420 and resolves the two threads.
 - Check whether main moved (`basstler.sh stack merge-probe`) before anything else.
+  Read 2026-12-11 at `adf13c8bf9`: main still `1474fe53d0`, merge probe CLEAN. The widget thread (`variable_constraint_widget.py:403`) is resolved; the duplicate-decorator thread is still open.
 
 Resume: helpers and run logs in `~/.claude/plans/keyword-only-probabilistic-models.files/` (`run_batches.sh` for
 probabilistic_models and krrood, `run_experiments.sh` for experiments, `scan.py` for positional calls from main).
