@@ -11,3 +11,7 @@ Next
 - Giskardpy tests cannot run here (json_msgs missing).
 - origin/main moved to 8ae030f034; branch base is 1474fe53d0. Rebase before the PR if the user wants.
 - Then the user opens the draft PR (api-break), gives its number, and plan.item_bootstrap record runs.
+
+For the PR description
+- test_call_signature.py: test_a_class_is_called_without_self now passes factor by keyword, because Scaler is keyword-only. Its expected binding is unchanged.
+- Proposed follow-up, not done: a plain (non-dataclass) fixture with a positional __init__ to keep covering the positional class-call path. Scaler.scale keeps its @called_positionally marker (from main) because the test calls it with self positionally.
