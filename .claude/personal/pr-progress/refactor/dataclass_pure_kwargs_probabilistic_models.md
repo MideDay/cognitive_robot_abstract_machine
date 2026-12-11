@@ -11,7 +11,7 @@
 
 ### Next
 - Experiments tests on the merged tree (run in progress when this note was written).
-- CI has not run: drafts run no CI here, so it first runs when the user marks the PR ready.
+- PR marked ready 2026-12-11 at `a67544198e`; CI running (krrood jobs passing so far, matrix jobs queued). Local experiments run stopped, not finished.
 - LucaKro's approval predates later pushes (`REVIEW_REQUIRED`): ask for another look.
 - User adds `api-break`, discusses the break with tomsch420, resolves the open thread.
 
