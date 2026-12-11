@@ -215,7 +215,7 @@ class ToolHolder:
         :return: :attr:`holder_T_knife`, relative to this holder's body in ``world``.
         """
         return self.holder_T_knife.copy_with_new_reference_frames(
-            new_reference_frame=world.get_body_by_name(self.name),
+            new_reference_frame=world.get_body_by_name(name=self.name),
             new_child_frame=None,
         ).pose
 
@@ -390,7 +390,9 @@ class DaisyCuttingDemonstration(RobotDemonstration):
         return RobotSpecification(semantic_annotation_type=self.used_robot)
 
     def is_scene_populated(self, *, world: World) -> bool:
-        return world.is_kinematic_structure_entity_in_world_by_name(SceneBody.BREAD)
+        return world.is_kinematic_structure_entity_in_world_by_name(
+            name=SceneBody.BREAD
+        )
 
     def populate_scene(self, *, world: World) -> None:
         """
@@ -402,7 +404,7 @@ class DaisyCuttingDemonstration(RobotDemonstration):
             holder=self.knife_holder,
             tool_frame_name=SceneBody.KNIFE_TOOL_FRAME,
             tool_frame_along_blade=self.knife_tool_frame_along_blade,
-        ).spawn(world=world, parent=world.get_body_by_name(self.knife_holder.name))
+        ).spawn(world=world, parent=world.get_body_by_name(name=self.knife_holder.name))
         self._knife_specification(
             name=SceneBody.MIXING_TOOL,
             tool_type=Whisk,
@@ -410,7 +412,8 @@ class DaisyCuttingDemonstration(RobotDemonstration):
             tool_frame_name=SceneBody.MIXING_TOOL_FRAME,
             tool_frame_along_blade=self.mixing_tool_frame_along_blade,
         ).spawn(
-            world=world, parent=world.get_body_by_name(self.mixing_tool_holder.name)
+            world=world,
+            parent=world.get_body_by_name(name=self.mixing_tool_holder.name),
         )
 
     def _knife_specification(
@@ -454,7 +457,9 @@ class DaisyCuttingDemonstration(RobotDemonstration):
     def build_context_extensions(self, *, world: World) -> list[ContextExtension]:
         return [
             RobotAccess(
-                robot=world.get_semantic_annotations_by_type(self.used_robot)[0]
+                robot=world.get_semantic_annotations_by_type(
+                    semantic_annotation_type=self.used_robot
+                )[0]
             )
         ]
 
@@ -465,10 +470,14 @@ class DaisyCuttingDemonstration(RobotDemonstration):
         """
         world = context.world
         daisy = context.require_extension(extension_type=RobotAccess).robot
-        [knife] = world.get_semantic_annotations_by_type(CuttingKnife)
-        [mixing_tool] = world.get_semantic_annotations_by_type(Whisk)
-        [bread] = world.get_semantic_annotations_by_type(Bread)
-        [bowl] = world.get_semantic_annotations_by_type(Bowl)
+        [knife] = world.get_semantic_annotations_by_type(
+            semantic_annotation_type=CuttingKnife
+        )
+        [mixing_tool] = world.get_semantic_annotations_by_type(
+            semantic_annotation_type=Whisk
+        )
+        [bread] = world.get_semantic_annotations_by_type(semantic_annotation_type=Bread)
+        [bowl] = world.get_semantic_annotations_by_type(semantic_annotation_type=Bowl)
         pre_mix_pose = self._pre_mix_pose(world=world, bowl=bowl)
         statechart = Statechart(context=context)
         statechart.add_node(
@@ -566,7 +575,7 @@ class DaisyCuttingDemonstration(RobotDemonstration):
         """
         return JointState(
             connections=[
-                world.get_connection_by_name(joint_name)
+                world.get_connection_by_name(name=joint_name)
                 for joint_name in self.safe_left_arm_positions
             ],
             target_values=list(self.safe_left_arm_positions.values()),
@@ -619,17 +628,18 @@ class DaisyCuttingDemonstration(RobotDemonstration):
             the start of the mixing path, blade down as it stands in its holder.
         """
         mix_start = world.transform(
-            self._path_start(
+            spatial_object=self._path_start(
                 tool_path=build_container_path(container_body=bowl.root),
                 path_body=bowl.root,
             ),
-            world.root,
+            target_frame=world.root,
         )
         mix_start.z += self.pre_mix_height
         return Pose3Dimensional(
             position=mix_start,
             orientation=world.transform(
-                self.mixing_tool_holder.knife_pose(world=world), world.root
+                spatial_object=self.mixing_tool_holder.knife_pose(world=world),
+                target_frame=world.root,
             ).orientation,
             reference_frame=world.root,
         )

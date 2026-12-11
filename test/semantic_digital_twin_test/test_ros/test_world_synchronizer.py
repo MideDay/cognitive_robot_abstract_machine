@@ -646,50 +646,37 @@ def test_modify_world_preserves_a_deliberate_pause(rclpy_node):
 
 
 def test_paused_messages_resolve_entities_from_preceding_messages(rclpy_node):
+    """
+    Buffered model updates are applied in order, so a connection resolves the bodies an
+    earlier buffered update added.
+    """
     source_world = World(name="cross_message_source")
     receiver_world = World(name="cross_message_receiver")
     receiver_synchronizer = WorldSynchronizer(node=rclpy_node, _world=receiver_world)
     receiver_synchronizer.pause()
-    source_meta_data = MetaData(node_name="source", process_id=os.getpid())
+    sender = WorldUpdateSender(world=source_world)
 
-    parent = Body(name=PrefixedName("parent"))
+    parent = Body(name=PrefixedName(name="parent"))
     with source_world.modify_world():
-        source_world.add_body(parent)
-    parent_update = WorldUpdate(
-        meta_data=source_meta_data,
-        modification_block=ModificationBlock(
-            meta_data=source_meta_data,
-            modifications=source_world.get_world_model_manager().model_modification_blocks[
-                -1
-            ],
-        ),
-    )
+        source_world.add_body(body=parent)
+    sender.announce_model_change(receiver=receiver_synchronizer)
 
-    child = Body(name=PrefixedName("child"))
+    child = Body(name=PrefixedName(name="child"))
     with source_world.modify_world():
-        source_world.add_body(child)
-        source_world.add_connection(FixedConnection(parent=parent, child=child))
-    child_update = WorldUpdate(
-        meta_data=source_meta_data,
-        modification_block=ModificationBlock(
-            meta_data=source_meta_data,
-            modifications=source_world.get_world_model_manager().model_modification_blocks[
-                -1
-            ],
-        ),
-    )
-
-    receiver_synchronizer.subscription_callback(
-        std_msgs.msg.String(data=json.dumps(to_json(parent_update)))
-    )
-    receiver_synchronizer.subscription_callback(
-        std_msgs.msg.String(data=json.dumps(to_json(child_update)))
-    )
+        source_world.add_body(body=child)
+        source_world.add_connection(
+            connection=FixedConnection(parent=parent, child=child)
+        )
+    sender.announce_model_change(receiver=receiver_synchronizer)
 
     receiver_synchronizer.apply_missed_messages()
 
-    synchronized_parent = receiver_world.get_world_entity_with_id_by_id(parent.id)
-    synchronized_child = receiver_world.get_world_entity_with_id_by_id(child.id)
+    synchronized_parent = receiver_world.get_world_entity_with_id_by_id(
+        entity_id=parent.id
+    )
+    synchronized_child = receiver_world.get_world_entity_with_id_by_id(
+        entity_id=child.id
+    )
     assert len(receiver_world.connections) == 1
     synchronized_connection = receiver_world.connections[0]
     assert synchronized_connection.parent is synchronized_parent
