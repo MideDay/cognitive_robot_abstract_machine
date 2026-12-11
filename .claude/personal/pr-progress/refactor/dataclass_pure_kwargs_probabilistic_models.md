@@ -4,12 +4,13 @@
 3. Verify: positional checkers, mypy, tests in capped batches against a baseline.
 
 ### Done
-- Draft cram2 #1182; head `d9770c20a3` on `work` (coraplex caller fix on top of `adf13c8bf9`).
+- Draft cram2 #1182; head `a67544198e` on `work`: coraplex caller fix, then merge of main `3c99a255ae` (conflict in `learning.py` resolved).
+- Merged tree: probabilistic-models suite 2467 passed, 11 failed (the jax baseline).
 - Description corrected; both user review comments answered.
 - Local CI matrix with the cram ROS workspace sourced: coraplex positional `successors` calls fixed; grasp-watching 22 passed. Other failures are environment (Mongo, gazebo, usd-core, `argcomplete`) or predate the PR.
 
 ### Next
-- Merge conflict: main moved to `3c99a255ae`; one hunk in `causal_structure/learning.py` (`PeterClarkStructureLearner` vs main's new `HasIndependenceTest`). Not resolved yet.
+- Experiments tests on the merged tree (run in progress when this note was written).
 - CI has not run: drafts run no CI here, so it first runs when the user marks the PR ready.
 - LucaKro's approval predates later pushes (`REVIEW_REQUIRED`): ask for another look.
 - User adds `api-break`, discusses the break with tomsch420, resolves the open thread.
