@@ -10,12 +10,16 @@ from dataclasses import dataclass
 from datetime import timedelta
 from enum import StrEnum
 
-from rclpy.node import Node
-from semantic_digital_twin.adapters.ros.world_fetcher import FetchWorldServer
-from semantic_digital_twin.adapters.ros.world_synchronizer import WorldSynchronizer
 from krrood_spatial_math.spatial_types import (
     HomogeneousTransformationMatrix3Dimensional,
 )
+from rclpy.node import Node
+from robokudo.cas import CAS
+from robokudo.descriptors.camera_configs.base_camera_config import BaseCameraConfig
+from robokudo.descriptors.camera_configs.components import TfComponent
+from robokudo.io.camera_interface import CameraInterface, ROSCameraInterface
+from semantic_digital_twin.adapters.ros.world_fetcher import FetchWorldServer
+from semantic_digital_twin.adapters.ros.world_synchronizer import WorldSynchronizer
 from semantic_digital_twin.datastructures.camera_model import (
     CameraModality,
     PinholeCameraModel,
@@ -29,11 +33,6 @@ from semantic_digital_twin.world_description.connections import (
     FixedConnection,
 )
 from semantic_digital_twin.world_description.world_entity import Body
-
-from robokudo.cas import CAS
-from robokudo.descriptors.camera_configs.base_camera_config import BaseCameraConfig
-from robokudo.descriptors.camera_configs.components import TfComponent
-from robokudo.io.camera_interface import CameraInterface, ROSCameraInterface
 
 # %% frames
 
@@ -142,7 +141,7 @@ def ros_camera_interface(*, lookup_viewpoint: bool) -> ROSCameraInterface:
         test frames.
     """
     interface = object.__new__(ROSCameraInterface)
-    interface.camera_config = TfComponent(
+    interface.camera_configuration = TfComponent(
         tf_from=FrameName.CAMERA,
         tf_to=FrameName.WORLD,
         lookup_viewpoint=lookup_viewpoint,
@@ -212,17 +211,19 @@ def world_with_a_head_camera(robot_name: str | None = None) -> World:
         world frame.
     """
     world = World()
-    world_body = Body(name=PrefixedName(FrameName.WORLD))
-    head_body = Body(name=PrefixedName(FrameName.HEAD, prefix=robot_name))
-    camera_body = Body(name=PrefixedName(FrameName.CAMERA, prefix=robot_name))
+    world_body = Body(name=PrefixedName(name=FrameName.WORLD))
+    head_body = Body(name=PrefixedName(name=FrameName.HEAD, prefix=robot_name))
+    camera_body = Body(name=PrefixedName(name=FrameName.CAMERA, prefix=robot_name))
     with world.modify_world():
-        world.add_body(world_body)
+        world.add_body(body=world_body)
         world.add_connection(
-            Connection6DoF.create_with_dofs(
+            connection=Connection6DoF.create_with_dofs(
                 parent=world_body, child=head_body, world=world
             )
         )
-        world.add_connection(FixedConnection(parent=head_body, child=camera_body))
+        world.add_connection(
+            connection=FixedConnection(parent=head_body, child=camera_body)
+        )
     head_body.parent_connection.origin = (
         HomogeneousTransformationMatrix3Dimensional.from_xyz_rpy(
             z=1.5, reference_frame=world_body

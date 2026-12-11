@@ -7,20 +7,20 @@ from __future__ import annotations
 # %% Imports
 import numpy as np
 import pytest
-
+from krrood_spatial_math.spatial_types import (
+    HomogeneousTransformationMatrix3Dimensional,
+)
 from robokudo.world_descriptor import BaseWorldDescriptor, CameraPlacement
 from semantic_digital_twin.datastructures.camera_model import PinholeCameraModel
 from semantic_digital_twin.datastructures.camera_resolution import CameraResolution
 from semantic_digital_twin.datastructures.field_of_view import FieldOfView
 from semantic_digital_twin.datastructures.prefixed_name import PrefixedName
 from semantic_digital_twin.robots.robot_parts import Camera
-from krrood_spatial_math.spatial_types import (
-    HomogeneousTransformationMatrix3Dimensional,
-)
 from semantic_digital_twin.world import World
 from semantic_digital_twin.world_description.connections import Connection6DoF
 from semantic_digital_twin.world_description.world_entity import Body
-from ..semantic_digital_twin_test.conftest import table_world
+
+from ..semantic_digital_twin_test.conftest import table_world as table_world
 
 # %% Camera placement fixture
 
@@ -61,7 +61,7 @@ def test_camera_placement_registers_supplied_annotation_and_root(
     )
     assert camera is camera_placement.camera
     assert camera.root is root
-    assert table_world.get_semantic_annotation_by_id(camera.id) is camera
+    assert table_world.get_semantic_annotation_by_id(entity_id=camera.id) is camera
 
 
 # %% Optical poses
@@ -98,7 +98,7 @@ def test_camera_placement_follows_parent_motion(
         connection = Connection6DoF.create_with_dofs(
             parent=table_world.root, child=parent, world=table_world
         )
-        table_world.add_connection(connection)
+        table_world.add_connection(connection=connection)
     camera = BaseWorldDescriptor(world=table_world).build_camera(
         parent=parent, placement=camera_placement
     )

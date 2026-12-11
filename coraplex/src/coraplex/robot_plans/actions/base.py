@@ -14,6 +14,7 @@ from typing_extensions import TYPE_CHECKING, Any, Self
 from coraplex.ticked_node import CoraplexTickedNode
 from coraplex.plans.context_extensions import RobotAccess
 from coraplex.plans.plan_transformation import PlanRewriting
+from krrood.parametrization.causal_relation import CausalRelation
 from krrood.patterns.classproperty import classproperty
 from cramph.node import SucceedsOnObservingTrue, FailsOnObservingFalse
 from cramph.composites import ControlStructureNode, Parallel, Sequence, TryAll
@@ -80,6 +81,15 @@ class Action(CoraplexTickedNode, CompositeNode, ABC):
     ) -> tuple[type[ContextExtension], ...]:
         return super().context_extensions_required_to_expand + (RobotAccess,)
 
+    @classproperty
+    def causal_relations(cls) -> list[CausalRelation]:
+        """
+        :return: The causal relations known to hold between the variables of this kind
+            of action, such as what decides one of its outcomes; none unless the kind
+            declares them.
+        """
+        return []
+
     @property
     def designator_parameter(self) -> dict[str, Any]:
         """
@@ -107,7 +117,7 @@ class Action(CoraplexTickedNode, CompositeNode, ABC):
                 name: (
                     value.rebound_to(world=world)
                     if isinstance(value, Action)
-                    else world.rebind_world_entities(value)
+                    else world.rebind_world_entities(obj=value)
                 )
                 for name, value in self.designator_parameter.items()
             }
@@ -186,10 +196,14 @@ class Action(CoraplexTickedNode, CompositeNode, ABC):
         return []
 
     def on_start(self) -> None:
+        """
+        Like :meth:`~cramph.node.StatechartNode.on_start`; also puts
+        :attr:`temporary_collision_rules` in force.
+        """
         super().on_start()
         if self.temporary_collision_rules:
             self.context.world.collision_manager.put_temporary_rules_in_force(
-                self.temporary_collision_rules
+                rules=self.temporary_collision_rules
             )
 
     def on_end(self) -> None:
@@ -215,7 +229,7 @@ class Action(CoraplexTickedNode, CompositeNode, ABC):
         """
         if self.temporary_collision_rules:
             self.context.world.collision_manager.take_temporary_rules_out_of_force(
-                self.temporary_collision_rules
+                rules=self.temporary_collision_rules
             )
 
     @abstractmethod

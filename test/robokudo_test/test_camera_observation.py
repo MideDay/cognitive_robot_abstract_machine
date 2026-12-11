@@ -7,32 +7,31 @@ from __future__ import annotations
 # %% Imports
 from dataclasses import replace
 
-from krrood.adapters.json_serializer import DataclassJSONSerializer
-from robokudo.io.cas_view_codecs import (
-    CameraObservationCodec,
-    RecordedCameraObservation,
-)
-from semantic_digital_twin.adapters.world_entity_kwargs_tracker import (
-    WorldEntityWithIDKwargsTracker,
-)
 import numpy as np
 import pytest
-
+from krrood.adapters.json_serializer import DataclassJSONSerializer
+from krrood_spatial_math.spatial_types import (
+    HomogeneousTransformationMatrix3Dimensional,
+)
 from robokudo.cas import CAS
 from robokudo.exceptions import (
     CameraObservationMissing,
     CameraPoseMissing,
     InvalidCameraObservation,
 )
+from robokudo.io.cas_view_codecs import (
+    CameraObservationCodec,
+    RecordedCameraObservation,
+)
 from robokudo.types.camera import CameraObservation
+from semantic_digital_twin.adapters.world_entity_kwargs_tracker import (
+    WorldEntityWithIDKwargsTracker,
+)
 from semantic_digital_twin.datastructures.camera_model import PinholeCameraModel
 from semantic_digital_twin.datastructures.camera_resolution import CameraResolution
 from semantic_digital_twin.datastructures.field_of_view import FieldOfView
 from semantic_digital_twin.datastructures.prefixed_name import PrefixedName
 from semantic_digital_twin.robots.robot_parts import Camera
-from krrood_spatial_math.spatial_types import (
-    HomogeneousTransformationMatrix3Dimensional,
-)
 from semantic_digital_twin.world import World
 from semantic_digital_twin.world_description.connections import FixedConnection
 from semantic_digital_twin.world_description.world_entity import Body
@@ -44,7 +43,7 @@ def test_cas_exposes_camera_observation_without_copying_camera():
     world = World()
     root = Body(name=PrefixedName(name="world"))
     with world.modify_world():
-        world.add_body(root)
+        world.add_body(body=root)
     model = PinholeCameraModel.from_field_of_view(
         resolution=CameraResolution(width=640, height=480),
         field_of_view=FieldOfView(
@@ -91,7 +90,7 @@ def test_camera_observation_requires_pose_for_spatial_access():
     world = World()
     root = Body(name=PrefixedName(name="world"))
     with world.modify_world():
-        world.add_body(root)
+        world.add_body(body=root)
     model = PinholeCameraModel.from_field_of_view(
         resolution=CameraResolution(width=640, height=480),
         field_of_view=FieldOfView(),
@@ -121,7 +120,7 @@ def test_camera_observation_returns_copy_with_pose():
     world = World()
     root = Body(name=PrefixedName(name="world"))
     with world.modify_world():
-        world.add_body(root)
+        world.add_body(body=root)
     model = PinholeCameraModel.from_field_of_view(
         resolution=CameraResolution(width=640, height=480),
         field_of_view=FieldOfView(),
@@ -178,7 +177,8 @@ def test_observation_rejects_pose_without_reference_frame(
     unposed_camera_observation: CameraObservation,
 ) -> None:
     """
-    Pose replacement validates the reference frame before accepting the observation.
+    Pose3Dimensional replacement validates the reference frame before accepting the
+    observation.
     """
     pose = HomogeneousTransformationMatrix3Dimensional(
         child_frame=unposed_camera_observation.camera.root
@@ -268,11 +268,13 @@ def test_decoded_observation_rejects_invalid_pose_frames(
     other_camera = Body(name=PrefixedName(name="another_camera"))
     with world.modify_world():
         for body in (reference, observation.camera.root, other_camera):
-            world.add_body(body)
+            world.add_body(body=body)
         for child in (observation.camera.root, other_camera):
-            world.add_connection(FixedConnection(parent=reference, child=child))
-        world.add_semantic_annotation(observation.camera)
-    tracker = WorldEntityWithIDKwargsTracker.from_world(world)
+            world.add_connection(
+                connection=FixedConnection(parent=reference, child=child)
+            )
+        world.add_semantic_annotation(semantic_annotation=observation.camera)
+    tracker = WorldEntityWithIDKwargsTracker.from_world(world=world)
     codec = CameraObservationCodec()
     payload = codec.encode(value=observation)
     recorded = RecordedCameraObservation(

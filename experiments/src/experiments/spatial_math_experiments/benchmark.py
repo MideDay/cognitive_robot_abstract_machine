@@ -140,14 +140,16 @@ class SpatialOperands:
         """
         world = World()
         map_body, base, arm = (
-            Body(name=PrefixedName(name)) for name in ("map", "base", "arm")
+            Body(name=PrefixedName(name=name)) for name in ("map", "base", "arm")
         )
         with world.modify_world():
-            world.add_kinematic_structure_entity(map_body)
+            world.add_kinematic_structure_entity(kinematic_structure_entity=map_body)
             world.add_connection(
-                OmniDrive.create_with_dofs(world=world, parent=map_body, child=base)
+                connection=OmniDrive.create_with_dofs(
+                    world=world, parent=map_body, child=base
+                )
             )
-            world.add_connection(FixedConnection(parent=base, child=arm))
+            world.add_connection(connection=FixedConnection(parent=base, child=arm))
         return cls(
             world=world,
             map_body=map_body,
@@ -210,7 +212,9 @@ class SpatialOperands:
                     reference_frame=self.map_body, child_frame=self.base
                 )
             case SpatialOperation.EXPRESS_PLANAR_POSE:
-                return self.world.transform(self.planar_pose, self.map_body)
+                return self.world.transform(
+                    spatial_object=self.planar_pose, target_frame=self.map_body
+                )
 
 
 # %% one measured operation
@@ -259,11 +263,11 @@ class SpatialMathBenchmark:
         """
         operands = SpatialOperands.from_driven_base()
         return ExperimentsTable(
-            [
+            experiments=[
                 SpatialOperationResult(
                     operation=operation,
                     duration=MeanAndStandardDeviation.from_measurements(
-                        [
+                        measurements=[
                             total
                             / self.calls_per_repetition
                             / Unit.MICROSECONDS.seconds
@@ -304,8 +308,8 @@ def main() -> None:
         calls_per_repetition=arguments.calls_per_repetition,
     ).measure()
     print(
-        TypstRenderer(table).render_figure(
-            "Time to build the expression of each spatial operation, as mean and "
+        TypstRenderer(experiments_table=table).render_figure(
+            caption="Time to build the expression of each spatial operation, as mean and "
             f"standard deviation over {arguments.repetitions} repetitions."
         )
     )

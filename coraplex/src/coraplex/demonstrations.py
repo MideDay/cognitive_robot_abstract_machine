@@ -27,6 +27,7 @@ from coraplex.plans.executors import (
     PlanExecutor,
     SimulatedPlanExecutor,
 )
+from coraplex.plans.plan_transformation import PlanTransformation
 from cramph.visualization import RvizVisualization, WorldVisualization
 from cramph.context import ContextExtension, StatechartContext
 from cramph.statechart import Statechart
@@ -179,6 +180,12 @@ class RobotDemonstration(ABC):
     Whether collision avoidance is added to every motion state chart of this run.
     """
 
+    plan_adaptations: list[PlanTransformation] | None = None
+    """
+    The plan transformations adapting the plan to how the executor runs it in this
+    run; ``None`` keeps the defaults of :attr:`executor_type`.
+    """
+
     event_segmentation: bool = True
     """
     Whether the events of this run are segmented while the plan is performed, as
@@ -326,7 +333,7 @@ class RobotDemonstration(ABC):
         :return: A world holding the scene and the robot.
         """
         world = self.build_scene()
-        self.robot_specification().spawn(world)
+        self.robot_specification().spawn(world=world)
         return world
 
     def fetch_real_world(self) -> World:
@@ -345,7 +352,7 @@ class RobotDemonstration(ABC):
         if not self.is_scene_populated(world=world):
             scene = self.build_scene()
             world.merge_world(
-                scene,
+                other=scene,
                 root_connection=FixedConnection(parent=world.root, child=scene.root),
             )
         return world
@@ -387,7 +394,7 @@ class RobotDemonstration(ABC):
             return
         self.simulation = self.build_simulation(world=world)
         self.simulation.start_stepped_simulation()
-        self.simulation.step_simulation(self.settling_duration)
+        self.simulation.step_simulation(duration=self.settling_duration)
 
     def create_executor(self, *, world: World) -> PlanExecutor:
         """
@@ -399,6 +406,10 @@ class RobotDemonstration(ABC):
         executor_type = self.executor_type
         if self.simulation is not None:
             executor_type = partial(executor_type, simulation=self.simulation)
+        if self.plan_adaptations is not None:
+            executor_type = partial(
+                executor_type, plan_adaptations=self.plan_adaptations
+            )
         executor = executor_type(
             context=StatechartContext.with_extensions(
                 world=world, extensions=self.build_context_extensions(world=world)
