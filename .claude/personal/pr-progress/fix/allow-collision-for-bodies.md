@@ -7,6 +7,7 @@
 - PR cram2 #1270 opened by the user at 9b98510e9b, ready for review; benchmark showed no slowdown.
 
 **Next**
-- CI of #1270 at 9b98510e9b: only coraplex failed, one flaky test unrelated to the change (`test_choosing_among_detected_objects.py`, `[first_placeable]`: simulated 40 s limit races the detection thread). Re-run that job, then handle the reviews.
+- CI of #1270 is green at 9b98510e9b (coraplex passed on its re-run); handle the reviews (ichumuh, LucaKro requested).
+- Report the flaky coraplex test to its author: `test_choosing_among_detected_objects.py`, the simulated 40 s limit races the detection thread.
 - Raise the API break with the semantic_digital_twin code owners or in Cramgineers before requesting review.
 - Tell Jeroen: the DAiSy cable demo has to pass `bodies=`, and its rule starts to have an effect.
